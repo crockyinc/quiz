@@ -52,7 +52,8 @@
       }
 
       .player,
-      .recordings {
+      .recordings,
+      .notes-box {
         border: 1px solid #374151;
         border-radius: 16px;
         background: rgb(31 41 55 / 88%);
@@ -96,13 +97,18 @@
       }
 
       button,
-      select {
-        min-height: 42px;
+      select,
+      textarea {
         border: 1px solid #4b5563;
         border-radius: 9px;
         background: #273449;
         color: #f9fafb;
         font: inherit;
+      }
+
+      button,
+      select {
+        min-height: 42px;
       }
 
       button {
@@ -118,6 +124,7 @@
       button:focus-visible,
       select:focus-visible,
       audio:focus-visible,
+      textarea:focus-visible,
       .recording:focus-visible {
         outline: 3px solid #a5b4fc;
         outline-offset: 3px;
@@ -133,6 +140,31 @@
 
       select {
         padding: 0 10px;
+      }
+
+      /* New text box styles */
+      .notes-box {
+        margin-top: 20px;
+        padding: 20px;
+      }
+
+      .notes-label {
+        display: block;
+        margin: 0 0 10px;
+        font-size: 1rem;
+        font-weight: 600;
+      }
+
+      #notes-input {
+        width: 100%;
+        min-height: 110px;
+        padding: 12px 14px;
+        resize: vertical;
+        line-height: 1.5;
+      }
+
+      #notes-input::placeholder {
+        color: #9ca3af;
       }
 
       .recordings {
@@ -191,6 +223,7 @@
         }
 
         .player,
+        .notes-box,
         .recordings {
           padding: 18px;
         }
@@ -202,8 +235,8 @@
       <p class="eyebrow">Your audio collection</p>
       <h1>Recordings</h1>
       <p class="intro">Choose a recording to listen. Adjust playback speed whenever you like.
-    https://forms.gle/dBpnQ1KBQSKjDjqY9  
-    </p>
+        https://forms.gle/dBpnQ1KBQSKjDjqY9  
+      </p>
 
       <section class="player" aria-label="Audio player">
         <p class="now-playing-label">Now playing</p>
@@ -230,6 +263,14 @@
         <p id="player-message" role="status" aria-live="polite"></p>
       </section>
 
+      <section class="notes-box" aria-labelledby="notes-heading">
+        <label id="notes-heading" class="notes-label" for="notes-input">Notes</label>
+        <textarea
+          id="notes-input"
+          placeholder="Type your notes here..."
+        ></textarea>
+      </section>
+
       <section class="recordings" aria-labelledby="recordings-heading">
         <h2 id="recordings-heading">All recordings</h2>
         <ol id="recording-list"></ol>
@@ -250,7 +291,14 @@
       const message = document.querySelector("#player-message");
       const list = document.querySelector("#recording-list");
       const speed = document.querySelector("#playback-speed");
+      const notesInput = document.querySelector("#notes-input");
       let selectedIndex = -1;
+
+      // Load and auto-save notes in localStorage
+      notesInput.value = localStorage.getItem("recording-library-notes") || "";
+      notesInput.addEventListener("input", () => {
+        localStorage.setItem("recording-library-notes", notesInput.value);
+      });
 
       function selectRecording(index, autoplay = true) {
         if (index < 0 || index >= recordings.length) return;
