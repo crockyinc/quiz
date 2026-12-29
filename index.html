@@ -3,38 +3,45 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#111827">
-    <title>Recording Library</title>
+    <meta name="theme-color" content="#ffffff">
+    <meta
+      name="description"
+      content="Medicare Call Center Training Manual — all 62 slides displayed on this page."
+    >
+    <title>Medicare Call Center Training Manual</title>
     <style>
       :root {
-        color-scheme: dark;
+        color-scheme: light;
         font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        background: #111827;
-        color: #f9fafb;
+        color: #1f2937;
+        background: #eef1f4;
       }
 
-      * {
-        box-sizing: border-box;
-      }
+      * { box-sizing: border-box; }
 
       body {
-        min-height: 100vh;
         margin: 0;
-        padding: 48px 20px;
-        background:
-          radial-gradient(ellipse at top, rgb(55 65 81 / 45%), transparent 55%),
-          #111827;
+        padding: 40px 20px 64px;
       }
 
       main {
-        width: min(100%, 1020px);
+        width: min(100%, 1100px);
         margin: 0 auto;
+      }
+
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 28px;
       }
 
       .eyebrow {
         margin: 0 0 8px;
-        color: #a5b4fc;
-        font-size: 0.75rem;
+        color: #dc3545;
+        font-size: 0.8rem;
         font-weight: 700;
         letter-spacing: 0.14em;
         text-transform: uppercase;
@@ -42,565 +49,271 @@
 
       h1 {
         margin: 0;
-        font-size: clamp(2rem, 6vw, 3rem);
-        letter-spacing: -0.04em;
+        font-size: clamp(1.8rem, 5vw, 2.6rem);
+        letter-spacing: -0.03em;
+        color: #111827;
       }
 
       .intro {
-        margin: 12px 0 28px;
-        color: #cbd5e1;
+        margin: 10px 0 0;
+        color: #4b5563;
       }
 
-      .player,
-      .recordings,
-      .notes-box,
-      .material {
-        border: 1px solid #374151;
-        border-radius: 16px;
-        background: rgb(31 41 55 / 88%);
-        box-shadow: 0 18px 50px rgb(0 0 0 / 20%);
-      }
-
-      .player {
-        padding: 24px;
-      }
-
-      /* Training material (PDF) */
-      .material {
-        margin-bottom: 20px;
-        padding: 24px;
-      }
-
-      .material-header {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 16px;
-      }
-
-      .material-title {
-        margin: 2px 0 4px;
-        font-size: 1.25rem;
-        font-weight: 650;
-      }
-
-      .material-meta {
-        margin: 0;
-        color: #9ca3af;
-        font-size: 0.9rem;
-      }
-
-      .material-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-
-      .material-button {
+      .download-button {
         display: inline-flex;
-        min-height: 42px;
         align-items: center;
-        padding: 0 14px;
-        border: 1px solid #4b5563;
+        min-height: 44px;
+        padding: 0 18px;
         border-radius: 9px;
-        background: #273449;
-        color: #f9fafb;
-        font: inherit;
-        text-decoration: none;
-        cursor: pointer;
-      }
-
-      .material-button:hover {
-        background: #34445e;
-      }
-
-      .material-button:focus-visible,
-      .chapter:focus-visible {
-        outline: 3px solid #a5b4fc;
-        outline-offset: 3px;
-      }
-
-      .chapters {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin: 18px 0 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .chapter {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        min-height: 38px;
-        padding: 6px 12px;
-        border: 1px solid #374151;
-        border-radius: 999px;
-        background: rgb(17 24 39 / 55%);
-        color: #e5e7eb;
-        font-size: 0.88rem;
+        background: #dc3545;
+        color: #fff;
+        font-weight: 650;
         text-decoration: none;
       }
 
-      .chapter:hover {
-        border-color: #818cf8;
-        color: #fff;
-      }
+      .download-button:hover { background: #bb2d3b; }
 
-      .chapter[aria-current="true"] {
-        border-color: #818cf8;
-        background: rgb(99 102 241 / 18%);
-        color: #fff;
-      }
-
-      .pdf-viewer {
-        overflow: hidden;
-        margin-top: 16px;
-        border: 1px solid #374151;
-        border-radius: 12px;
-        background: #030712;
-      }
-
-      .pdf-viewer iframe {
-        display: block;
-        width: 100%;
-        /* The manual's pages are 16:9 slides; keep the preview readable. */
-        height: min(74vh, 640px);
-        min-height: 360px;
-        border: 0;
-        background: #fff;
-      }
-
-      .pdf-viewer:fullscreen {
-        display: flex;
-        background: #030712;
-      }
-
-      .pdf-viewer:fullscreen iframe {
-        flex: 1;
-        height: auto;
-        min-height: 0;
-      }
-
-      .pdf-fallback {
-        margin: 12px 0 0;
-        color: #9ca3af;
-        font-size: 0.88rem;
-      }
-
-      .pdf-fallback a {
-        color: #a5b4fc;
-      }
-
-      .now-playing-label {
-        margin: 0 0 6px;
-        color: #9ca3af;
-        font-size: 0.8rem;
-      }
-
-      #now-playing {
-        min-height: 1.8em;
-        margin: 0 0 18px;
-        font-size: 1.25rem;
-        font-weight: 650;
-      }
-
-      audio {
-        display: block;
-        width: 100%;
-        margin-bottom: 18px;
-      }
-
-      .player-controls {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-      }
-
-      .transport {
-        display: flex;
-        gap: 8px;
-      }
-
-      button,
-      select,
-      textarea {
-        border: 1px solid #4b5563;
-        border-radius: 9px;
-        background: #273449;
-        color: #f9fafb;
-        font: inherit;
-      }
-
-      button,
-      select {
-        min-height: 42px;
-      }
-
-      button {
-        padding: 0 14px;
-        cursor: pointer;
-      }
-
-      button:hover,
-      select:hover {
-        background: #34445e;
-      }
-
-      button:focus-visible,
-      select:focus-visible,
-      audio:focus-visible,
-      textarea:focus-visible,
-      .recording:focus-visible {
-        outline: 3px solid #a5b4fc;
+      .download-button:focus-visible,
+      .slide img:focus-visible {
+        outline: 3px solid #dc3545;
         outline-offset: 3px;
       }
 
-      .speed-control {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        color: #d1d5db;
-        font-size: 0.9rem;
-      }
-
-      select {
-        padding: 0 10px;
-      }
-
-      /* New text box styles */
-      .notes-box {
-        margin-top: 20px;
-        padding: 20px;
-      }
-
-      .notes-label {
-        display: block;
-        margin: 0 0 10px;
-        font-size: 1rem;
-        font-weight: 600;
-      }
-
-      #notes-input {
-        width: 100%;
-        min-height: 110px;
-        padding: 12px 14px;
-        resize: vertical;
-        line-height: 1.5;
-      }
-
-      #notes-input::placeholder {
-        color: #9ca3af;
-      }
-
-      .recordings {
-        margin-top: 20px;
-        padding: 20px;
-      }
-
-      h2 {
-        margin: 0 0 12px;
-        font-size: 1rem;
-      }
-
-      #recording-list {
+      .slides {
         display: grid;
-        gap: 8px;
+        gap: 28px;
+      }
+
+      .slide {
         margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .recording {
-        display: flex;
-        width: 100%;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 12px 14px;
-        border: 1px solid transparent;
+        overflow: hidden;
         border-radius: 10px;
-        color: #e5e7eb;
-        text-align: left;
-        text-decoration: none;
+        background: #fff;
+        box-shadow: 0 10px 30px rgb(17 24 39 / 14%);
       }
 
-      .recording[aria-current="true"] {
-        border-color: #818cf8;
-        background: rgb(99 102 241 / 16%);
-        color: #fff;
+      .slide img {
+        display: block;
+        width: 100%;
+        height: auto;
       }
 
-      .recording-number {
-        color: #9ca3af;
-        font-size: 0.85rem;
+      @media (max-width: 560px) {
+        body { padding: 28px 12px 48px; }
+        .slides { gap: 18px; }
       }
 
-      #player-message {
-        min-height: 1.4em;
-        margin: 14px 0 0;
-        color: #fca5a5;
-        font-size: 0.9rem;
-      }
-
-      @media (max-width: 520px) {
-        body {
-          padding: 32px 16px;
-        }
-
-        .player,
-        .notes-box,
-        .recordings,
-        .material {
-          padding: 18px;
-        }
-
-        .pdf-viewer iframe {
-          height: 62vh;
-          min-height: 300px;
-        }
+      @media print {
+        body { padding: 0; background: #fff; }
+        header { margin-bottom: 16px; }
+        .download-button { display: none; }
+        .slide { box-shadow: none; border-radius: 0; break-inside: avoid; }
       }
     </style>
   </head>
   <body>
     <main>
-      <p class="eyebrow">Recordings &amp; training material</p>
-      <h1>Recordings</h1>
-      <p class="intro">Choose a recording to listen. Adjust playback speed whenever you like.
-        https://forms.gle/dBpnQ1KBQSKjDjqY9  
-      </p>
-
-      <section class="material" aria-labelledby="material-heading">
-        <div class="material-header">
-          <div>
-            <h2 id="material-heading">Training Material</h2>
-            <p class="material-title">Medicare Call Center Training Manual</p>
-            <p class="material-meta">Medicare All in one material &middot; PDF &middot; 62 pages</p>
-          </div>
-          <div class="material-actions">
-            <a
-              class="material-button"
-              id="pdf-open"
-              href="Material/Medicare-All-in-one-material.pdf"
-              target="_blank"
-              rel="noopener"
-            >Open</a>
-            <a
-              class="material-button"
-              href="Material/Medicare-All-in-one-material.pdf"
-              download
-            >Download</a>
-            <button class="material-button" id="pdf-fullscreen" type="button">Fullscreen</button>
-          </div>
+      <header>
+        <div>
+          <p class="eyebrow">Agent Training</p>
+          <h1>Medicare Call Center Training Manual</h1>
+          <p class="intro">All 62 slides from the training material, displayed below.</p>
         </div>
+        <a
+          class="download-button"
+          href="Material/Medicare-All-in-one-material.pdf"
+          download
+        >Download PDF</a>
+      </header>
 
-        <nav aria-label="Training manual chapters">
-          <ol class="chapters">
-            <li>
-              <a class="chapter" data-page="3" href="Material/Medicare-All-in-one-material.pdf#page=3" target="_blank" rel="noopener" aria-current="true">
-                Module 1: Communication &amp; Pronunciation
-              </a>
-            </li>
-            <li>
-              <a class="chapter" data-page="14" href="Material/Medicare-All-in-one-material.pdf#page=14" target="_blank" rel="noopener">
-                Module 2: English Simple Tenses
-              </a>
-            </li>
-            <li>
-              <a class="chapter" data-page="32" href="Material/Medicare-All-in-one-material.pdf#page=32" target="_blank" rel="noopener">
-                Module 3: Medicare Call Script Training
-              </a>
-            </li>
-            <li>
-              <a class="chapter" data-page="53" href="Material/Medicare-All-in-one-material.pdf#page=53" target="_blank" rel="noopener">
-                Module 4: Sales Ethics &amp; Call Control
-              </a>
-            </li>
-          </ol>
-        </nav>
-
-        <div class="pdf-viewer" id="pdf-viewer">
-          <iframe
-            id="pdf-frame"
-            src="Material/Medicare-All-in-one-material.pdf#page=1"
-            title="Medicare Call Center Training Manual (PDF)"
-            loading="lazy"
-          ></iframe>
-        </div>
-        <p class="pdf-fallback">
-          Preview not loading?
-          <a href="Material/Medicare-All-in-one-material.pdf" target="_blank" rel="noopener">Open the PDF</a>
-          or use Download above.
-        </p>
-      </section>
-
-      <section class="player" aria-label="Audio player">
-        <p class="now-playing-label">Now playing</p>
-        <p id="now-playing" aria-live="polite">Select a recording</p>
-        <audio id="audio-player" controls preload="metadata"></audio>
-        <div class="player-controls">
-          <div class="transport">
-            <button id="previous" type="button" aria-label="Play previous recording">Previous</button>
-            <button id="next" type="button" aria-label="Play next recording">Next</button>
-          </div>
-          <label class="speed-control" for="playback-speed">
-            Speed
-            <select id="playback-speed">
-              <option value="0.5">0.5×</option>
-              <option value="0.75">0.75×</option>
-              <option value="1" selected>1×</option>
-              <option value="1.25">1.25×</option>
-              <option value="1.5">1.5×</option>
-              <option value="1.75">1.75×</option>
-              <option value="2">2×</option>
-            </select>
-          </label>
-        </div>
-        <p id="player-message" role="status" aria-live="polite"></p>
-      </section>
-
-      <section class="notes-box" aria-labelledby="notes-heading">
-        <label id="notes-heading" class="notes-label" for="notes-input">Notes</label>
-        <textarea
-          id="notes-input"
-          placeholder="Type your notes here..."
-        ></textarea>
-      </section>
-
-      <section class="recordings" aria-labelledby="recordings-heading">
-        <h2 id="recordings-heading">All recordings</h2>
-        <ol id="recording-list"></ol>
-      </section>
+      <div class="slides">
+      <figure class="slide">
+        <img src="slides/page-01.jpg" alt="Slide 1 of 62: Medicare Call Center" loading="eager" decoding="auto" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-02.jpg" alt="Slide 2 of 62: Contents" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-03.jpg" alt="Slide 3 of 62: Communication and" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-04.jpg" alt="Slide 4 of 62: The 7 Cs of communication" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-05.jpg" alt="Slide 5 of 62: US states and abbreviations (A to M)" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-06.jpg" alt="Slide 6 of 62: US states and abbreviations (N to W)" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-07.jpg" alt="Slide 7 of 62: State codes that sound alike" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-08.jpg" alt="Slide 8 of 62: Pronouncing tricky state names" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-09.jpg" alt="Slide 9 of 62: Pronouncing customer names" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-10.jpg" alt="Slide 10 of 62: Spelling back names and emails" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-11.jpg" alt="Slide 11 of 62: Common letter substitutions" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-12.jpg" alt="Slide 12 of 62: NATO phonetic alphabet" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-13.jpg" alt="Slide 13 of 62: THE STANDARD" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-14.jpg" alt="Slide 14 of 62: English Simple Tenses" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-15.jpg" alt="Slide 15 of 62: Why tenses matter on a call" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-16.jpg" alt="Slide 16 of 62: The three simple tenses" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-17.jpg" alt="Slide 17 of 62: Simple present: when to use it" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-18.jpg" alt="Slide 18 of 62: Simple present: forms" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-19.jpg" alt="Slide 19 of 62: Simple past: when to use it" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-20.jpg" alt="Slide 20 of 62: Simple past: forms" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-21.jpg" alt="Slide 21 of 62: Simple future: when to use it" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-22.jpg" alt="Slide 22 of 62: Simple future: forms" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-23.jpg" alt="Slide 23 of 62: Same sentence, three tenses" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-24.jpg" alt="Slide 24 of 62: Common mistakes to avoid" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-25.jpg" alt="Slide 25 of 62: Tenses in the call flow" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-26.jpg" alt="Slide 26 of 62: Twelve tenses at a glance" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-27.jpg" alt="Slide 27 of 62: Present tenses" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-28.jpg" alt="Slide 28 of 62: Past tenses" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-29.jpg" alt="Slide 29 of 62: Future tenses" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-30.jpg" alt="Slide 30 of 62: Practice: choose the right tense" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-31.jpg" alt="Slide 31 of 62: Practice: answers" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-32.jpg" alt="Slide 32 of 62: Medicare Call Script" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-33.jpg" alt="Slide 33 of 62: Who is eligible for Medicare?" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-34.jpg" alt="Slide 34 of 62: Part A (Hospital Insurance)" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-35.jpg" alt="Slide 35 of 62: Part B (Medical Insurance)" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-36.jpg" alt="Slide 36 of 62: Part C (Medicare Advantage)" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-37.jpg" alt="Slide 37 of 62: Part D (Prescription Drug Coverage)" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-38.jpg" alt="Slide 38 of 62: Important enrollment notes" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-39.jpg" alt="Slide 39 of 62: Medigap: Plan F, Plan G and Plan N" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-40.jpg" alt="Slide 40 of 62: Medigap plans compared" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-41.jpg" alt="Slide 41 of 62: The call flow at a glance" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-42.jpg" alt="Slide 42 of 62: Who is eligible for transfer" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-43.jpg" alt="Slide 43 of 62: Greeting and opening" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-44.jpg" alt="Slide 44 of 62: Ten mandatory questions" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-45.jpg" alt="Slide 45 of 62: Hard stops: when not to transfer" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-46.jpg" alt="Slide 46 of 62: Disclaimer and transfer" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-47.jpg" alt="Slide 47 of 62: Words to use and words to avoid" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-48.jpg" alt="Slide 48 of 62: Call techniques that build trust" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-49.jpg" alt="Slide 49 of 62: Handling common objections" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-50.jpg" alt="Slide 50 of 62: Compliance guardrails" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-51.jpg" alt="Slide 51 of 62: Practice and quality scorecard" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-52.jpg" alt="Slide 52 of 62: THE STANDARD" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-53.jpg" alt="Slide 53 of 62: Sales Ethics and Call" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-54.jpg" alt="Slide 54 of 62: The ABC rule, tie-downs and pace" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-55.jpg" alt="Slide 55 of 62: Stay in your lane: what you can say" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-56.jpg" alt="Slide 56 of 62: Handle objections in three steps" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-57.jpg" alt="Slide 57 of 62: Do Not Call requests and warm transfers" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-58.jpg" alt="Slide 58 of 62: Integrity: never coach answers" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-59.jpg" alt="Slide 59 of 62: Original Medicare vs Medicare Advantage" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-60.jpg" alt="Slide 60 of 62: Know the cost terms" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-61.jpg" alt="Slide 61 of 62: Medicare enrollment periods" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      <figure class="slide">
+        <img src="slides/page-62.jpg" alt="Slide 62 of 62: Quick recap before the quiz" loading="lazy" decoding="async" width="1280" height="720">
+      </figure>
+      </div>
     </main>
-
-    <script>
-      const recordings = Array.from({ length: 7 }, (_, index) => {
-        const number = index + 1;
-        return {
-          title: `Rec ${number}`,
-          file: `Recordings/Rec%20${number}.mp3`
-        };
-      });
-
-      const audio = document.querySelector("#audio-player");
-      const nowPlaying = document.querySelector("#now-playing");
-      const message = document.querySelector("#player-message");
-      const list = document.querySelector("#recording-list");
-      const speed = document.querySelector("#playback-speed");
-      const notesInput = document.querySelector("#notes-input");
-      let selectedIndex = -1;
-
-      // Load and auto-save notes in localStorage
-      notesInput.value = localStorage.getItem("recording-library-notes") || "";
-      notesInput.addEventListener("input", () => {
-        localStorage.setItem("recording-library-notes", notesInput.value);
-      });
-
-      // Training material (PDF): chapter links switch the embedded page,
-      // and the Open link follows the page currently shown.
-      const pdfFile = "Material/Medicare-All-in-one-material.pdf";
-      const pdfFrame = document.querySelector("#pdf-frame");
-      const pdfViewer = document.querySelector("#pdf-viewer");
-      const pdfOpen = document.querySelector("#pdf-open");
-      const chapters = document.querySelectorAll(".chapter");
-
-      function showPdfPage(page, activeChapter) {
-        const url = `${pdfFile}#page=${page}`;
-        pdfFrame.src = url;
-        pdfOpen.href = url;
-        chapters.forEach((chapter) => {
-          if (chapter === activeChapter) {
-            chapter.setAttribute("aria-current", "true");
-          } else {
-            chapter.removeAttribute("aria-current");
-          }
-        });
-      }
-
-      chapters.forEach((chapter) => {
-        chapter.addEventListener("click", (event) => {
-          event.preventDefault();
-          showPdfPage(chapter.dataset.page, chapter);
-          pdfViewer.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        });
-      });
-
-      document.querySelector("#pdf-fullscreen").addEventListener("click", () => {
-        if (document.fullscreenElement) {
-          document.exitFullscreen().catch(() => {});
-        } else if (pdfViewer.requestFullscreen) {
-          pdfViewer.requestFullscreen().catch(() => {});
-        }
-      });
-
-      function selectRecording(index, autoplay = true) {
-        if (index < 0 || index >= recordings.length) return;
-
-        selectedIndex = index;
-        const recording = recordings[index];
-        audio.src = recording.file;
-        nowPlaying.textContent = recording.title;
-        message.textContent = "";
-
-        list.querySelectorAll(".recording").forEach((item, itemIndex) => {
-          if (itemIndex === index) {
-            item.setAttribute("aria-current", "true");
-          } else {
-            item.removeAttribute("aria-current");
-          }
-        });
-
-        if (autoplay) {
-          audio.play().catch(() => {
-            message.textContent = `Unable to play ${recording.title}. Check that the MP3 exists in the Recordings folder.`;
-          });
-        }
-      }
-
-      recordings.forEach((recording, index) => {
-        const item = document.createElement("li");
-        const link = document.createElement("a");
-        link.className = "recording";
-        link.href = recording.file;
-        link.innerHTML = `<span>${recording.title}</span><span class="recording-number">Track ${index + 1}</span>`;
-        link.addEventListener("click", (event) => {
-          event.preventDefault();
-          selectRecording(index);
-        });
-        item.append(link);
-        list.append(item);
-      });
-
-      document.querySelector("#previous").addEventListener("click", () => {
-        const previousIndex = selectedIndex <= 0
-          ? (selectedIndex === -1 ? 0 : recordings.length - 1)
-          : selectedIndex - 1;
-        selectRecording(previousIndex);
-      });
-
-      document.querySelector("#next").addEventListener("click", () => {
-        selectRecording((selectedIndex + 1) % recordings.length);
-      });
-
-      speed.addEventListener("change", () => {
-        audio.playbackRate = Number(speed.value);
-      });
-
-      audio.addEventListener("ended", () => {
-        if (selectedIndex < recordings.length - 1) {
-          selectRecording(selectedIndex + 1);
-        }
-      });
-
-      audio.addEventListener("error", () => {
-        if (selectedIndex >= 0) {
-          message.textContent = `Could not load ${recordings[selectedIndex].title}. Check that its MP3 exists in the Recordings folder.`;
-        }
-      });
-    </script>
   </body>
 </html>
