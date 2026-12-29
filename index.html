@@ -27,7 +27,7 @@
       }
 
       main {
-        width: min(100%, 760px);
+        width: min(100%, 1020px);
         margin: 0 auto;
       }
 
@@ -53,7 +53,8 @@
 
       .player,
       .recordings,
-      .notes-box {
+      .notes-box,
+      .material {
         border: 1px solid #374151;
         border-radius: 16px;
         background: rgb(31 41 55 / 88%);
@@ -62,6 +63,135 @@
 
       .player {
         padding: 24px;
+      }
+
+      /* Training material (PDF) */
+      .material {
+        margin-bottom: 20px;
+        padding: 24px;
+      }
+
+      .material-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .material-title {
+        margin: 2px 0 4px;
+        font-size: 1.25rem;
+        font-weight: 650;
+      }
+
+      .material-meta {
+        margin: 0;
+        color: #9ca3af;
+        font-size: 0.9rem;
+      }
+
+      .material-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .material-button {
+        display: inline-flex;
+        min-height: 42px;
+        align-items: center;
+        padding: 0 14px;
+        border: 1px solid #4b5563;
+        border-radius: 9px;
+        background: #273449;
+        color: #f9fafb;
+        font: inherit;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .material-button:hover {
+        background: #34445e;
+      }
+
+      .material-button:focus-visible,
+      .chapter:focus-visible {
+        outline: 3px solid #a5b4fc;
+        outline-offset: 3px;
+      }
+
+      .chapters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 18px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .chapter {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 38px;
+        padding: 6px 12px;
+        border: 1px solid #374151;
+        border-radius: 999px;
+        background: rgb(17 24 39 / 55%);
+        color: #e5e7eb;
+        font-size: 0.88rem;
+        text-decoration: none;
+      }
+
+      .chapter:hover {
+        border-color: #818cf8;
+        color: #fff;
+      }
+
+      .chapter[aria-current="true"] {
+        border-color: #818cf8;
+        background: rgb(99 102 241 / 18%);
+        color: #fff;
+      }
+
+      .pdf-viewer {
+        overflow: hidden;
+        margin-top: 16px;
+        border: 1px solid #374151;
+        border-radius: 12px;
+        background: #030712;
+      }
+
+      .pdf-viewer iframe {
+        display: block;
+        width: 100%;
+        /* The manual's pages are 16:9 slides; keep the preview readable. */
+        height: min(74vh, 640px);
+        min-height: 360px;
+        border: 0;
+        background: #fff;
+      }
+
+      .pdf-viewer:fullscreen {
+        display: flex;
+        background: #030712;
+      }
+
+      .pdf-viewer:fullscreen iframe {
+        flex: 1;
+        height: auto;
+        min-height: 0;
+      }
+
+      .pdf-fallback {
+        margin: 12px 0 0;
+        color: #9ca3af;
+        font-size: 0.88rem;
+      }
+
+      .pdf-fallback a {
+        color: #a5b4fc;
       }
 
       .now-playing-label {
@@ -224,19 +354,89 @@
 
         .player,
         .notes-box,
-        .recordings {
+        .recordings,
+        .material {
           padding: 18px;
+        }
+
+        .pdf-viewer iframe {
+          height: 62vh;
+          min-height: 300px;
         }
       }
     </style>
   </head>
   <body>
     <main>
-      <p class="eyebrow">Your audio collection</p>
+      <p class="eyebrow">Recordings &amp; training material</p>
       <h1>Recordings</h1>
       <p class="intro">Choose a recording to listen. Adjust playback speed whenever you like.
         https://forms.gle/dBpnQ1KBQSKjDjqY9  
       </p>
+
+      <section class="material" aria-labelledby="material-heading">
+        <div class="material-header">
+          <div>
+            <h2 id="material-heading">Training Material</h2>
+            <p class="material-title">Medicare Call Center Training Manual</p>
+            <p class="material-meta">Medicare All in one material &middot; PDF &middot; 62 pages</p>
+          </div>
+          <div class="material-actions">
+            <a
+              class="material-button"
+              id="pdf-open"
+              href="Material/Medicare-All-in-one-material.pdf"
+              target="_blank"
+              rel="noopener"
+            >Open</a>
+            <a
+              class="material-button"
+              href="Material/Medicare-All-in-one-material.pdf"
+              download
+            >Download</a>
+            <button class="material-button" id="pdf-fullscreen" type="button">Fullscreen</button>
+          </div>
+        </div>
+
+        <nav aria-label="Training manual chapters">
+          <ol class="chapters">
+            <li>
+              <a class="chapter" data-page="3" href="Material/Medicare-All-in-one-material.pdf#page=3" target="_blank" rel="noopener" aria-current="true">
+                Module 1: Communication &amp; Pronunciation
+              </a>
+            </li>
+            <li>
+              <a class="chapter" data-page="14" href="Material/Medicare-All-in-one-material.pdf#page=14" target="_blank" rel="noopener">
+                Module 2: English Simple Tenses
+              </a>
+            </li>
+            <li>
+              <a class="chapter" data-page="32" href="Material/Medicare-All-in-one-material.pdf#page=32" target="_blank" rel="noopener">
+                Module 3: Medicare Call Script Training
+              </a>
+            </li>
+            <li>
+              <a class="chapter" data-page="53" href="Material/Medicare-All-in-one-material.pdf#page=53" target="_blank" rel="noopener">
+                Module 4: Sales Ethics &amp; Call Control
+              </a>
+            </li>
+          </ol>
+        </nav>
+
+        <div class="pdf-viewer" id="pdf-viewer">
+          <iframe
+            id="pdf-frame"
+            src="Material/Medicare-All-in-one-material.pdf#page=1"
+            title="Medicare Call Center Training Manual (PDF)"
+            loading="lazy"
+          ></iframe>
+        </div>
+        <p class="pdf-fallback">
+          Preview not loading?
+          <a href="Material/Medicare-All-in-one-material.pdf" target="_blank" rel="noopener">Open the PDF</a>
+          or use Download above.
+        </p>
+      </section>
 
       <section class="player" aria-label="Audio player">
         <p class="now-playing-label">Now playing</p>
@@ -298,6 +498,43 @@
       notesInput.value = localStorage.getItem("recording-library-notes") || "";
       notesInput.addEventListener("input", () => {
         localStorage.setItem("recording-library-notes", notesInput.value);
+      });
+
+      // Training material (PDF): chapter links switch the embedded page,
+      // and the Open link follows the page currently shown.
+      const pdfFile = "Material/Medicare-All-in-one-material.pdf";
+      const pdfFrame = document.querySelector("#pdf-frame");
+      const pdfViewer = document.querySelector("#pdf-viewer");
+      const pdfOpen = document.querySelector("#pdf-open");
+      const chapters = document.querySelectorAll(".chapter");
+
+      function showPdfPage(page, activeChapter) {
+        const url = `${pdfFile}#page=${page}`;
+        pdfFrame.src = url;
+        pdfOpen.href = url;
+        chapters.forEach((chapter) => {
+          if (chapter === activeChapter) {
+            chapter.setAttribute("aria-current", "true");
+          } else {
+            chapter.removeAttribute("aria-current");
+          }
+        });
+      }
+
+      chapters.forEach((chapter) => {
+        chapter.addEventListener("click", (event) => {
+          event.preventDefault();
+          showPdfPage(chapter.dataset.page, chapter);
+          pdfViewer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+
+      document.querySelector("#pdf-fullscreen").addEventListener("click", () => {
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        } else if (pdfViewer.requestFullscreen) {
+          pdfViewer.requestFullscreen().catch(() => {});
+        }
       });
 
       function selectRecording(index, autoplay = true) {
